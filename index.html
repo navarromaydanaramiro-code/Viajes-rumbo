@@ -1,0 +1,890 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubrí destinos increíbles y encontrá tu próximo viaje. Consultá nuestros paquetes turísticos.">
+  <title>Rumbo — Tu próximo viaje empieza acá</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde: #123c35;
+      --verde-claro: #e8f0e9;
+      --naranja: #f0a35a;
+      --crema: #faf8f3;
+      --texto: #25332f;
+      --gris: #6b7772;
+      --blanco: #fff;
+      --radio: 20px;
+      --sombra: 0 15px 40px rgba(21, 51, 43, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      background: var(--crema);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: "Manrope", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    button, input, select, textarea { font: inherit; }
+
+    .contenedor {
+      width: min(1140px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* NAVEGACIÓN */
+
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 248, 243, .93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(18, 60, 53, .08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--verde);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--naranja); }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .links a {
+      font-size: .94rem;
+      font-weight: 600;
+    }
+
+    .links a:hover { color: #bc7435; }
+
+    .boton {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 21px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--verde);
+      color: var(--blanco);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+      background: #1c5147;
+    }
+
+    .boton-claro {
+      background: var(--blanco);
+      color: var(--verde);
+    }
+
+    .boton-claro:hover { background: #f1eee6; }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--verde);
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    /* PRESENTACIÓN */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      color: var(--blanco);
+      background:
+        linear-gradient(90deg, rgba(9, 32, 28, .78), rgba(9, 32, 28, .12)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85") center 55%/cover;
+    }
+
+    .hero-contenido {
+      max-width: 700px;
+      padding: 90px 0;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 0 0 20px;
+      font-size: clamp(2.8rem, 7vw, 5.3rem);
+      line-height: 1.02;
+      letter-spacing: -3px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin: 0 0 30px;
+      color: rgba(255,255,255,.88);
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* BENEFICIOS */
+
+    .beneficios {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: -48px;
+    }
+
+    .beneficio {
+      padding: 23px;
+      border-radius: var(--radio);
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+    }
+
+    .beneficio-icono { font-size: 1.5rem; }
+
+    .beneficio h3 {
+      margin: 10px 0 5px;
+      font-size: 1.02rem;
+    }
+
+    .beneficio p {
+      margin: 0;
+      color: var(--gris);
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    /* SECCIONES */
+
+    section { padding: 92px 0; }
+
+    .encabezado {
+      max-width: 650px;
+      margin-bottom: 35px;
+    }
+
+    .sobrelinea {
+      margin: 0 0 10px;
+      color: #ad6b32;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .encabezado h2 {
+      margin: 0 0 12px;
+      color: var(--verde);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.13;
+      letter-spacing: -1.5px;
+    }
+
+    .encabezado > p:last-child {
+      margin: 0;
+      color: var(--gris);
+      line-height: 1.7;
+    }
+
+    /* DESTINOS */
+
+    .destinos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .tarjeta-destino {
+      overflow: hidden;
+      border-radius: var(--radio);
+      background: var(--blanco);
+      box-shadow: 0 8px 28px rgba(21, 51, 43, .07);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .tarjeta-destino:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sombra);
+    }
+
+    .foto-destino { height: 245px; }
+
+    .destino-info { padding: 21px; }
+
+    .destino-meta {
+      color: #ad6b32;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .destino-info h3 {
+      margin: 8px 0;
+      color: var(--verde);
+      font-size: 1.35rem;
+    }
+
+    .destino-info p {
+      min-height: 48px;
+      margin: 0 0 16px;
+      color: var(--gris);
+      line-height: 1.55;
+    }
+
+    .enlace {
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .enlace:hover { text-decoration: underline; }
+
+    /* CÓMO FUNCIONA */
+
+    .experiencia {
+      background: var(--verde);
+      color: var(--blanco);
+    }
+
+    .experiencia .encabezado h2 { color: var(--blanco); }
+
+    .experiencia .encabezado p:last-child {
+      color: rgba(255,255,255,.75);
+    }
+
+    .pasos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .paso {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radio);
+      background: rgba(255,255,255,.06);
+    }
+
+    .numero {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--naranja);
+      color: #263a34;
+      font-weight: 800;
+    }
+
+    .paso h3 {
+      margin: 17px 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .paso p {
+      margin: 0;
+      color: rgba(255,255,255,.73);
+      line-height: 1.65;
+    }
+
+    /* CONTACTO */
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contacto-texto h2 {
+      margin: 0 0 15px;
+      color: var(--verde);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+
+    .contacto-texto p {
+      color: var(--gris);
+      line-height: 1.7;
+    }
+
+    .formulario {
+      display: grid;
+      gap: 15px;
+      padding: 27px;
+      border-radius: var(--radio);
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+    }
+
+    .campo { display: grid; gap: 7px; }
+
+    .campo label {
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dce2dd;
+      border-radius: 11px;
+      outline: none;
+      background: #fff;
+      color: var(--texto);
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      border-color: #568477;
+      box-shadow: 0 0 0 3px rgba(86,132,119,.13);
+    }
+
+    .campo textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .formulario small {
+      color: var(--gris);
+      line-height: 1.5;
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      padding: 28px 0;
+      background: #0d302a;
+      color: rgba(255,255,255,.75);
+    }
+
+    .pie {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: .9rem;
+    }
+
+    .pie .logo { color: var(--blanco); }
+
+    /* BOTÓN FLOTANTE */
+
+    .whatsapp-flotante {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 8;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border-radius: 50%;
+      background: #20b86a;
+      color: white;
+      font-size: 1.65rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+    }
+
+    .whatsapp-flotante:hover {
+      transform: scale(1.06);
+    }
+
+    /* DISEÑO PARA CELULARES */
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
+
+      .links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 18px 20px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        background: var(--crema);
+        border-bottom: 1px solid rgba(18,60,53,.1);
+      }
+
+      .links.abierto { display: flex; }
+      .links .boton { width: 100%; }
+
+      .hero {
+        min-height: 560px;
+        background-position: 60% center;
+      }
+
+      .hero h1 { letter-spacing: -2px; }
+
+      .beneficios,
+      .destinos,
+      .pasos {
+        grid-template-columns: 1fr;
+      }
+
+      .beneficios { margin-top: -30px; }
+
+      section { padding: 70px 0; }
+
+      .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .foto-destino { height: 230px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ENCABEZADO Y MENÚ -->
+
+  <header class="barra">
+    <nav class="nav contenedor" aria-label="Navegación principal">
+
+      <a class="logo" href="#inicio">rumbo<span>.</span></a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu"
+      >☰</button>
+
+      <div class="links" id="menu">
+        <a href="#destinos">Destinos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+        <a class="boton" href="#destinos">Explorar viajes</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PRESENTACIÓN PRINCIPAL -->
+
+    <section class="hero" id="inicio">
+      <div class="contenedor hero-contenido">
+
+        <span class="etiqueta">
+          Tu próxima aventura comienza acá
+        </span>
+
+        <h1>El mundo está esperando por vos.</h1>
+
+        <p>
+          Descubrí lugares increíbles, conocé nuevas culturas
+          y encontrá el viaje perfecto para vivir experiencias únicas.
+        </p>
+
+        <div class="hero-acciones">
+          <a href="#destinos" class="boton">Explorar destinos</a>
+          <a href="#contacto" class="boton boton-claro">Consultar viaje</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+
+    <div class="contenedor beneficios">
+
+      <article class="beneficio">
+        <div class="beneficio-icono">🌎</div>
+        <h3>Destinos increíbles</h3>
+        <p>Descubrí lugares únicos y encontrá tu próximo destino.</p>
+      </article>
+
+      <article class="beneficio">
+        <div class="beneficio-icono">✈️</div>
+        <h3>Viajes personalizados</h3>
+        <p>Buscamos alternativas que se adapten a tus preferencias.</p>
+      </article>
+
+      <article class="beneficio">
+        <div class="beneficio-icono">💬</div>
+        <h3>Atención personalizada</h3>
+        <p>Estamos disponibles para responder tus consultas.</p>
+      </article>
+
+    </div>
+
+    <!-- DESTINOS -->
+
+    <section id="destinos">
+      <div class="contenedor">
+
+        <div class="encabezado">
+          <p class="sobrelinea">Descubrí el mundo</p>
+          <h2>Destinos para enamorarte</h2>
+          <p>
+            Explorá algunas de nuestras propuestas y comenzá
+            a planificar tu próxima aventura.
+          </p>
+        </div>
+
+        <div class="destinos">
+
+          <article class="tarjeta-destino">
+            <img
+              class="foto-destino"
+              src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85"
+              alt="Playa tropical de Maldivas"
+              loading="lazy"
+            >
+            <div class="destino-info">
+              <span class="destino-meta">ASIA</span>
+              <h3>Maldivas</h3>
+              <p>
+                Playas paradisíacas, aguas cristalinas
+                y paisajes inolvidables.
+              </p>
+              <a href="#contacto" class="enlace">Consultar viaje →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-destino">
+            <img
+              class="foto-destino"
+              src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85"
+              alt="Paisaje de Cinque Terre en Italia"
+              loading="lazy"
+            >
+            <div class="destino-info">
+              <span class="destino-meta">EUROPA</span>
+              <h3>Italia</h3>
+              <p>
+                Historia, gastronomía y ciudades
+                llenas de encanto.
+              </p>
+              <a href="#contacto" class="enlace">Consultar viaje →</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-destino">
+            <img
+              class="foto-destino"
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+              alt="Paisaje de montaña y naturaleza"
+              loading="lazy"
+            >
+            <div class="destino-info">
+              <span class="destino-meta">AMÉRICA</span>
+              <h3>Patagonia</h3>
+              <p>
+                Naturaleza, montañas y aventuras
+                en paisajes extraordinarios.
+              </p>
+              <a href="#contacto" class="enlace">Consultar viaje →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+
+    <section class="experiencia" id="como-funciona">
+      <div class="contenedor">
+
+        <div class="encabezado">
+          <p class="sobrelinea">Tu viaje comienza acá</p>
+          <h2>Organizar tu próximo viaje es muy fácil</h2>
+          <p>
+            Te acompañamos durante el proceso para que
+            puedas disfrutar de la experiencia.
+          </p>
+        </div>
+
+        <div class="pasos">
+
+          <article class="paso">
+            <div class="numero">1</div>
+            <h3>Elegí tu destino</h3>
+            <p>
+              Explorá nuestras propuestas y encontrá
+              el lugar que querés conocer.
+            </p>
+          </article>
+
+          <article class="paso">
+            <div class="numero">2</div>
+            <h3>Realizá tu consulta</h3>
+            <p>
+              Contanos qué viaje estás buscando
+              y cuáles son tus preferencias.
+            </p>
+          </article>
+
+          <article class="paso">
+            <div class="numero">3</div>
+            <h3>Prepará tus valijas</h3>
+            <p>
+              Recibí asesoramiento y comenzá
+              a organizar tu próxima aventura.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+
+    <section id="contacto">
+      <div class="contenedor contacto-grid">
+
+        <div class="contacto-texto">
+          <p class="sobrelinea">Hablemos de tu próximo viaje</p>
+          <h2>¿A dónde te gustaría viajar?</h2>
+          <p>
+            Completá el formulario y envianos tu consulta.
+            Nos pondremos en contacto para ayudarte
+            a encontrar tu próximo destino.
+          </p>
+        </div>
+
+        <form class="formulario" id="formularioContacto">
+
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ingresá tu nombre"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="ejemplo@correo.com"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="destino">Destino de interés</label>
+            <select id="destino" name="destino" required>
+              <option value="">Seleccioná un destino</option>
+              <option value="Maldivas">Maldivas</option>
+              <option value="Italia">Italia</option>
+              <option value="Patagonia">Patagonia</option>
+              <option value="Otro destino">Otro destino</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="personas">Cantidad de viajeros</label>
+            <select id="personas" name="personas" required>
+              <option value="">Seleccioná una opción</option>
+              <option value="1 persona">1 persona</option>
+              <option value="2 personas">2 personas</option>
+              <option value="3 personas">3 personas</option>
+              <option value="4 personas">4 personas</option>
+              <option value="5 o más personas">5 o más personas</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Contanos qué viaje estás buscando</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              placeholder="Escribí tu consulta..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="boton">
+            Enviar consulta por WhatsApp
+          </button>
+
+          <small>
+            Al enviar el formulario se abrirá WhatsApp
+            con los datos de tu consulta.
+          </small>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer>
+    <div class="contenedor pie">
+      <a class="logo" href="#inicio">rumbo<span>.</span></a>
+      <p>© 2026 Rumbo. Todos los derechos reservados.</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE -->
+
+  <a
+    href="#contacto"
+    class="whatsapp-flotante"
+    aria-label="Contactar por WhatsApp"
+    title="Contactanos"
+  >
+    ☎
+  </a>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // MENÚ PARA CELULARES
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", function () {
+
+      const abierto = menu.classList.toggle("abierto");
+
+      menuToggle.setAttribute("aria-expanded", abierto);
+      menuToggle.setAttribute(
+        "aria-label",
+        abierto ? "Cerrar menú" : "Abrir menú"
+      );
+
+      menuToggle.textContent = abierto ? "✕" : "☰";
+
+    });
+
+    // CERRAR MENÚ AL SELECCIONAR UNA SECCIÓN
+
+    menu.querySelectorAll("a").forEach(function (enlace) {
+
+      enlace.addEventListener("click", function () {
+
+        menu.classList.remove("abierto");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+
+        menuToggle.textContent = "☰";
+
+      });
+
+    });
+
+    // CONFIGURACIÓN DE WHATSAPP
+
+    // Reemplazá las X por tu número real.
+    // Formato internacional, sin +, espacios ni guiones.
+
+    const numeroWhatsApp = "549XXXXXXXXXX";
+
+    // FORMULARIO DE CONTACTO
+
+    const formulario = document.getElementById("formularioContacto");
+
+    formulario.addEventListener("submit", function (evento) {
+
+      evento.preventDefault();
+
+      if (numeroWhatsApp.includes("X")) {
+        alert("Primero tenés que configurar tu número de WhatsApp.");
+        return;
+      }
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const destino = document.getElementById("destino").value;
+      const personas = document.getElementById("personas").value;
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      const texto =
+        "Hola, quiero realizar una consulta sobre un viaje.\n\n" +
+        "Nombre: " + nombre + "\n" +
+        "Correo: " + email + "\n" +
+        "Destino: " + destino + "\n" +
+        "Viajeros: " + personas + "\n" +
+        "Consulta: " + mensaje;
+
+      const url =
+        "https://wa.me/" +
+        numeroWhatsApp +
+        "?text=" +
+        encodeURIComponent(texto);
+
+      window.open(url, "_blank", "noopener,noreferrer");
+
+    });
+
+  </script>
+
+</body>
+</html>
