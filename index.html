@@ -560,6 +560,7 @@
           <img
             src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
             alt="Paisaje de la Patagonia"
+            loading="lazy"
           >
           <div class="destino-info">
             <h3>Patagonia</h3>
@@ -574,6 +575,7 @@
           <img
             src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
             alt="Montañas nevadas"
+            loading="lazy"
           >
           <div class="destino-info">
             <h3>Bariloche</h3>
@@ -649,7 +651,9 @@
           <input
             type="text"
             id="nombre"
+            name="nombre"
             placeholder="Ingresá tu nombre"
+            autocomplete="name"
             required
           >
         </div>
@@ -659,7 +663,22 @@
           <input
             type="email"
             id="email"
+            name="email"
             placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="whatsapp">Número de WhatsApp</label>
+          <input
+            type="tel"
+            id="whatsapp"
+            name="whatsapp"
+            placeholder="Ejemplo: +54 9 2284 123456"
+            autocomplete="tel"
+            inputmode="tel"
             required
           >
         </div>
@@ -681,8 +700,22 @@
           <input
             type="number"
             id="personas"
+            name="personas"
             min="1"
+            step="1"
             placeholder="Ejemplo: 2"
+            required
+          >
+        </div>
+
+        <!-- NUEVO CAMPO: FECHA DE VIAJE -->
+
+        <div class="campo">
+          <label for="fecha">Fecha de viaje</label>
+          <input
+            type="date"
+            id="fecha"
+            name="fecha"
             required
           >
         </div>
@@ -691,6 +724,7 @@
           <label for="mensaje">Contanos sobre tu viaje</label>
           <textarea
             id="mensaje"
+            name="mensaje"
             placeholder="Escribí tu consulta..."
             required
           ></textarea>
@@ -739,7 +773,7 @@
       });
     });
 
-    // CONFIGURACIÓN DE WHATSAPP
+    // CONFIGURACIÓN DE WHATSAPP DE LA AGENCIA
 
     // Reemplazá este número por el número real de la agencia.
     // Escribilo con código de país y sin +, espacios ni guiones.
@@ -760,17 +794,21 @@
 
       const nombre = document.getElementById("nombre").value.trim();
       const email = document.getElementById("email").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
       const destino = document.getElementById("destino").value;
       const personas = document.getElementById("personas").value;
+      const fecha = document.getElementById("fecha").value;
       const mensaje = document.getElementById("mensaje").value.trim();
 
       const texto = [
         "Hola, quiero realizar una consulta sobre un viaje.",
         "",
-        "Nombre: " + nombre,
-        "Correo: " + email,
+        "Nombre completo: " + nombre,
+        "Correo electrónico: " + email,
+        "Número de WhatsApp: " + whatsapp,
         "Destino: " + destino,
         "Cantidad de viajeros: " + personas,
+        "Fecha de viaje: " + fecha,
         "Consulta: " + mensaje
       ].join("\n");
 
