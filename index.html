@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rumbo tour— Tu próximo viaje empieza acá</title>
+  <title>Rumbo Tour — Tu próximo viaje empieza acá</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -465,7 +464,7 @@
 
   <header>
     <nav class="contenedor">
-      <a href="#" class="logo">rumbo<span>.</span></a>
+      <a href="#" class="logo">rumbo <span>tour</span></a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
         ☰
@@ -488,7 +487,7 @@
         <h1>El mundo está esperando por vos.</h1>
         <p>
           Descubrí los mejores destinos de Argentina y viví experiencias
-          únicas. Tu próxima aventura comienza con Rumbo.
+          únicas. Tu próxima aventura comienza con Rumbo Tour.
         </p>
         <a href="#destinos" class="boton">Descubrir destinos</a>
       </div>
@@ -658,7 +657,7 @@
 
         <!-- CONFIGURACIÓN DEL CORREO -->
 
-        <input type="hidden" name="_subject" value="Nueva consulta de viaje - Rumbo">
+        <input type="hidden" name="_subject" value="Nueva consulta de viaje - Rumbo Tour">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
 
@@ -760,7 +759,7 @@
   <!-- PIE DE PÁGINA -->
 
   <footer>
-    <p>© 2026 Rumbo. Todos los derechos reservados.</p>
+    <p>© 2026 Rumbo Tour. Todos los derechos reservados.</p>
     <p>Tu próximo viaje empieza acá.</p>
     <p>Consultas: viajesrumbo9@gmail.com</p>
   </footer>
@@ -799,15 +798,10 @@
     const selectorDestino = document.getElementById("destino");
 
     botonesConsulta.forEach(function(boton) {
-
       boton.addEventListener("click", function() {
-
         const destinoElegido = boton.dataset.destino;
-
         selectorDestino.value = destinoElegido;
-
       });
-
     });
 
     // FECHA MÍNIMA: HOY
