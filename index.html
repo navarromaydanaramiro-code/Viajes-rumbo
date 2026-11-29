@@ -29,6 +29,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
@@ -108,6 +109,7 @@
       border: none;
       cursor: pointer;
       transition: 0.3s;
+      text-align: center;
     }
 
     .boton:hover {
@@ -252,6 +254,23 @@
     .destino-info p {
       color: var(--gris);
       font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .boton-consulta {
+      display: inline-block;
+      background: var(--verde);
+      color: white;
+      padding: 11px 23px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .boton-consulta:hover {
+      background: #20594e;
+      transform: translateY(-2px);
     }
 
     /* CÓMO FUNCIONA */
@@ -377,7 +396,7 @@
       font-size: 14px;
     }
 
-    /* BOTÓN WHATSAPP */
+    /* WHATSAPP */
 
     .whatsapp {
       position: fixed;
@@ -396,7 +415,7 @@
       z-index: 999;
     }
 
-    /* DISEÑO PARA CELULARES */
+    /* CELULARES */
 
     @media (max-width: 768px) {
       .menu-toggle {
@@ -484,43 +503,32 @@
       <div class="beneficio">
         <div class="icono">🏖️</div>
         <h3>Destinos increíbles</h3>
-        <p>
-          Conocé playas, montañas, paisajes y lugares maravillosos
-          de nuestro país.
-        </p>
+        <p>Conocé playas, montañas, paisajes y lugares maravillosos de nuestro país.</p>
       </div>
 
       <div class="beneficio">
         <div class="icono">🧳</div>
         <h3>Viajes personalizados</h3>
-        <p>
-          Buscamos opciones que se adapten a tus preferencias
-          y a tu forma de viajar.
-        </p>
+        <p>Buscamos opciones que se adapten a tus preferencias y a tu forma de viajar.</p>
       </div>
 
       <div class="beneficio">
         <div class="icono">🤝</div>
         <h3>Atención personalizada</h3>
-        <p>
-          Te acompañamos desde la primera consulta hasta
-          la planificación de tu viaje.
-        </p>
+        <p>Te acompañamos desde la primera consulta hasta la planificación de tu viaje.</p>
       </div>
 
     </div>
   </section>
 
-  <!-- DESTINOS ARGENTINOS -->
+  <!-- DESTINOS -->
 
   <section class="destinos" id="destinos">
     <div class="contenedor">
 
       <div class="encabezado-seccion">
         <h2>Descubrí Argentina</h2>
-        <p>
-          Explorá algunos de los destinos más hermosos de nuestro país.
-        </p>
+        <p>Explorá algunos de los destinos más hermosos de nuestro país.</p>
       </div>
 
       <div class="destinos-grid">
@@ -533,10 +541,12 @@
           <div class="destino-info">
             <h3>Playas argentinas</h3>
             <p>
-              Disfrutá del mar, la arena y los paisajes de la costa
-              argentina. Descubrí destinos como Mar del Plata,
-              Pinamar y Villa Gesell.
+              Disfrutá del mar, la arena y los paisajes de la costa argentina.
+              Descubrí destinos como Mar del Plata, Pinamar y Villa Gesell.
             </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Playas argentinas">
+              Consultar viaje
+            </a>
           </div>
         </article>
 
@@ -549,10 +559,12 @@
           <div class="destino-info">
             <h3>Cataratas del Iguazú</h3>
             <p>
-              Viví una experiencia inolvidable rodeado de naturaleza
-              y conocé una de las maravillas naturales más
-              impresionantes de Argentina.
+              Viví una experiencia inolvidable rodeado de naturaleza y conocé
+              una de las maravillas naturales más impresionantes de Argentina.
             </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Cataratas del Iguazú">
+              Consultar viaje
+            </a>
           </div>
         </article>
 
@@ -565,9 +577,11 @@
           <div class="destino-info">
             <h3>Patagonia</h3>
             <p>
-              Explorá paisajes únicos, montañas, lagos y glaciares
-              en el sur argentino.
+              Explorá paisajes únicos, montañas, lagos y glaciares en el sur argentino.
             </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Patagonia">
+              Consultar viaje
+            </a>
           </div>
         </article>
 
@@ -580,9 +594,12 @@
           <div class="destino-info">
             <h3>Bariloche</h3>
             <p>
-              Descubrí sus lagos, montañas y bosques. Un destino
-              ideal para disfrutar de la naturaleza durante todo el año.
+              Descubrí sus lagos, montañas y bosques. Un destino ideal para disfrutar
+              de la naturaleza durante todo el año.
             </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Bariloche">
+              Consultar viaje
+            </a>
           </div>
         </article>
 
@@ -597,9 +614,7 @@
 
       <div class="encabezado-seccion">
         <h2>¿Cómo funciona?</h2>
-        <p>
-          Organizar tu próximo viaje es más fácil de lo que imaginás.
-        </p>
+        <p>Organizar tu próximo viaje es más fácil de lo que imaginás.</p>
       </div>
 
       <div class="pasos-grid">
@@ -607,28 +622,19 @@
         <div class="paso">
           <div class="numero">1</div>
           <h3>Elegí tu destino</h3>
-          <p>
-            Explorá nuestras propuestas y encontrá el lugar
-            que querés conocer.
-          </p>
+          <p>Explorá nuestras propuestas y encontrá el lugar que querés conocer.</p>
         </div>
 
         <div class="paso">
           <div class="numero">2</div>
           <h3>Contactanos</h3>
-          <p>
-            Contanos qué viaje tenés en mente y cuántas personas
-            van a viajar.
-          </p>
+          <p>Contanos qué viaje tenés en mente y cuántas personas van a viajar.</p>
         </div>
 
         <div class="paso">
           <div class="numero">3</div>
           <h3>Prepará las valijas</h3>
-          <p>
-            Te ayudamos a organizar tu próxima aventura
-            para que disfrutes cada momento.
-          </p>
+          <p>Te ayudamos a organizar tu próxima aventura para que disfrutes cada momento.</p>
         </div>
 
       </div>
@@ -640,18 +646,32 @@
   <section class="contacto" id="contacto">
     <div class="contenedor">
 
-      <form class="formulario" id="formulario">
+      <form
+        class="formulario"
+        id="formulario"
+        action="https://formsubmit.co/viajesrumbo9@gmail.com"
+        method="POST"
+      >
+
         <h2>Empezá tu próximo viaje</h2>
-        <p>
-          Completá el formulario y envianos tu consulta por WhatsApp.
-        </p>
+        <p>Completá tus datos y recibiremos tu consulta por correo electrónico.</p>
+
+        <!-- CONFIGURACIÓN DEL CORREO -->
+
+        <input type="hidden" name="_subject" value="Nueva consulta de viaje - Rumbo">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+
+        <!-- CAMPO ANTI SPAM -->
+
+        <input type="text" name="_honey" style="display:none">
 
         <div class="campo">
           <label for="nombre">Nombre completo</label>
           <input
             type="text"
             id="nombre"
-            name="nombre"
+            name="Nombre completo"
             placeholder="Ingresá tu nombre"
             autocomplete="name"
             required
@@ -663,7 +683,7 @@
           <input
             type="email"
             id="email"
-            name="email"
+            name="Correo electrónico"
             placeholder="ejemplo@correo.com"
             autocomplete="email"
             required
@@ -675,7 +695,7 @@
           <input
             type="tel"
             id="whatsapp"
-            name="whatsapp"
+            name="WhatsApp"
             placeholder="Ejemplo: +54 9 2284 123456"
             autocomplete="tel"
             inputmode="tel"
@@ -685,7 +705,7 @@
 
         <div class="campo">
           <label for="destino">Destino de interés</label>
-          <select id="destino" required>
+          <select id="destino" name="Destino" required>
             <option value="">Seleccioná un destino</option>
             <option value="Playas argentinas">Playas argentinas</option>
             <option value="Cataratas del Iguazú">Cataratas del Iguazú</option>
@@ -700,7 +720,7 @@
           <input
             type="number"
             id="personas"
-            name="personas"
+            name="Cantidad de viajeros"
             min="1"
             step="1"
             placeholder="Ejemplo: 2"
@@ -708,14 +728,12 @@
           >
         </div>
 
-        <!-- NUEVO CAMPO: FECHA DE VIAJE -->
-
         <div class="campo">
           <label for="fecha">Fecha de viaje</label>
           <input
             type="date"
             id="fecha"
-            name="fecha"
+            name="Fecha de viaje"
             required
           >
         </div>
@@ -724,15 +742,16 @@
           <label for="mensaje">Contanos sobre tu viaje</label>
           <textarea
             id="mensaje"
-            name="mensaje"
+            name="Mensaje"
             placeholder="Escribí tu consulta..."
             required
           ></textarea>
         </div>
 
         <button type="submit" class="boton">
-          Enviar consulta por WhatsApp
+          Enviar consulta
         </button>
+
       </form>
 
     </div>
@@ -743,21 +762,22 @@
   <footer>
     <p>© 2026 Rumbo. Todos los derechos reservados.</p>
     <p>Tu próximo viaje empieza acá.</p>
+    <p>Consultas: viajesrumbo9@gmail.com</p>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <!-- WHATSAPP -->
 
   <a
     href="#contacto"
     class="whatsapp"
-    id="botonWhatsApp"
-    aria-label="Contactar por WhatsApp"
-    title="Contactar por WhatsApp"
+    aria-label="Realizar consulta"
+    title="Realizar consulta"
   >
     💬
   </a>
 
   <script>
+
     // MENÚ PARA CELULARES
 
     const menuToggle = document.getElementById("menuToggle");
@@ -773,66 +793,34 @@
       });
     });
 
-    // CONFIGURACIÓN DE WHATSAPP DE LA AGENCIA
+    // BOTONES DE CONSULTA DE CADA DESTINO
 
-    // Reemplazá este número por el número real de la agencia.
-    // Escribilo con código de país y sin +, espacios ni guiones.
+    const botonesConsulta = document.querySelectorAll("[data-destino]");
+    const selectorDestino = document.getElementById("destino");
 
-    const numeroWhatsApp = "549XXXXXXXXXX";
+    botonesConsulta.forEach(function(boton) {
 
-    // FORMULARIO DE CONTACTO
+      boton.addEventListener("click", function() {
 
-    const formulario = document.getElementById("formulario");
+        const destinoElegido = boton.dataset.destino;
 
-    formulario.addEventListener("submit", function(evento) {
-      evento.preventDefault();
+        selectorDestino.value = destinoElegido;
 
-      if (numeroWhatsApp.includes("X")) {
-        alert("Primero tenés que configurar el número de WhatsApp en el código.");
-        return;
-      }
+      });
 
-      const nombre = document.getElementById("nombre").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const whatsapp = document.getElementById("whatsapp").value.trim();
-      const destino = document.getElementById("destino").value;
-      const personas = document.getElementById("personas").value;
-      const fecha = document.getElementById("fecha").value;
-      const mensaje = document.getElementById("mensaje").value.trim();
-
-      const texto = [
-        "Hola, quiero realizar una consulta sobre un viaje.",
-        "",
-        "Nombre completo: " + nombre,
-        "Correo electrónico: " + email,
-        "Número de WhatsApp: " + whatsapp,
-        "Destino: " + destino,
-        "Cantidad de viajeros: " + personas,
-        "Fecha de viaje: " + fecha,
-        "Consulta: " + mensaje
-      ].join("\n");
-
-      const url = "https://wa.me/" + numeroWhatsApp +
-        "?text=" + encodeURIComponent(texto);
-
-      window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    // BOTÓN FLOTANTE DE WHATSAPP
+    // FECHA MÍNIMA: HOY
 
-    const botonWhatsApp = document.getElementById("botonWhatsApp");
+    const campoFecha = document.getElementById("fecha");
 
-    botonWhatsApp.addEventListener("click", function(evento) {
-      if (numeroWhatsApp.includes("X")) {
-        evento.preventDefault();
-        alert("Primero tenés que configurar el número de WhatsApp en el código.");
-        return;
-      }
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
 
-      botonWhatsApp.href = "https://wa.me/" + numeroWhatsApp;
-      botonWhatsApp.target = "_blank";
-      botonWhatsApp.rel = "noopener noreferrer";
-    });
+    campoFecha.min = anio + "-" + mes + "-" + dia;
+
   </script>
 
 </body>
