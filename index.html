@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rumbo Tour — Tu próximo viaje empieza acá</title>
 
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -131,7 +131,7 @@
       min-height: 590px;
       background:
         linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
-        url('[https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85)');
+        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -554,7 +554,7 @@
 
         <article class="destino">
           <img
-            src="[https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85)"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
             alt="Playa y mar"
           >
           <div class="destino-info">
@@ -571,7 +571,7 @@
 
         <article class="destino">
           <img
-            src="[https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=900,height=600,dpr=2/tour_img/5cb5936143924.jpeg](https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=900,height=600,dpr=2/tour_img/5cb5936143924.jpeg)"
+            src="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=900,height=600,dpr=2/tour_img/5cb5936143924.jpeg"
             alt="Cataratas del Iguazú, Misiones, Argentina"
             loading="lazy"
           >
@@ -589,7 +589,7 @@
 
         <article class="destino">
           <img
-            src="[https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85](https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85)"
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
             alt="Paisaje de la Patagonia"
             loading="lazy"
           >
@@ -606,7 +606,7 @@
 
         <article class="destino">
           <img
-            src="[https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85](https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85)"
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
             alt="Montañas nevadas"
             loading="lazy"
           >
@@ -668,7 +668,7 @@
       <form
         class="formulario"
         id="formularioPostulacion"
-        action="[https://formsubmit.co/viajesrumbo9@gmail.com](https://formsubmit.co/viajesrumbo9@gmail.com)"
+        action="https://formsubmit.co/viajesrumbo9@gmail.com"
         method="POST"
       >
         <h2>Postulate como vendedor/a</h2>
@@ -711,7 +711,7 @@
             type="tel"
             id="postulanteWhatsApp"
             name="WhatsApp"
-            placeholder="Ejemplo: [+5492284123456](+5492284123456)"
+            placeholder="Ejemplo: +54 9 2284 123456"
             autocomplete="tel"
             inputmode="tel"
             required
@@ -794,7 +794,7 @@
       <form
         class="formulario"
         id="formularioViajes"
-        action="[https://formsubmit.co/viajesrumbo9@gmail.com](https://formsubmit.co/viajesrumbo9@gmail.com)"
+        action="https://formsubmit.co/viajesrumbo9@gmail.com"
         method="POST"
       >
         <h2>Empezá tu próximo viaje</h2>
@@ -840,7 +840,7 @@
             type="tel"
             id="whatsapp"
             name="WhatsApp"
-            placeholder="Ejemplo: [+5492284123456](+5492284123456)"
+            placeholder="Ejemplo: +54 9 2284 123456"
             autocomplete="tel"
             inputmode="tel"
             required
@@ -957,3 +957,86 @@
   <a
     href="#contacto"
     class="whatsapp"
+    aria-label="Realizar consulta"
+    title="Realizar consulta"
+  >
+    💬
+  </a>
+
+  <script>
+    // MENÚ PARA CELULARES
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", function() {
+      menu.classList.toggle("activo");
+    });
+
+    document.querySelectorAll(".menu a").forEach(function(enlace) {
+      enlace.addEventListener("click", function() {
+        menu.classList.remove("activo");
+      });
+    });
+
+    // BOTONES DE CONSULTA DE CADA DESTINO
+
+    const botonesConsulta = document.querySelectorAll("[data-destino]");
+    const selectorDestino = document.getElementById("destino");
+
+    botonesConsulta.forEach(function(boton) {
+      boton.addEventListener("click", function() {
+        selectorDestino.value = boton.dataset.destino;
+        actualizarCampoOtroDestino();
+      });
+    });
+
+    // MOSTRAR EL CAMPO DE TEXTO SI SE ELIGE "OTRO DESTINO"
+
+    const campoOtroDestino = document.getElementById("campoOtroDestino");
+    const inputOtroDestino = document.getElementById("otroDestino");
+
+    function actualizarCampoOtroDestino() {
+      const eligioOtro = selectorDestino.value === "Otro destino argentino";
+
+      campoOtroDestino.hidden = !eligioOtro;
+      inputOtroDestino.disabled = !eligioOtro;
+      inputOtroDestino.required = eligioOtro;
+
+      if (!eligioOtro) {
+        inputOtroDestino.value = "";
+      }
+    }
+
+    selectorDestino.addEventListener("change", actualizarCampoOtroDestino);
+
+    // FECHAS MÍNIMAS: HOY
+
+    const campoFechaDesde = document.getElementById("fechaDesde");
+    const campoFechaHasta = document.getElementById("fechaHasta");
+
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    const fechaHoy = anio + "-" + mes + "-" + dia;
+
+    campoFechaDesde.min = fechaHoy;
+    campoFechaHasta.min = fechaHoy;
+
+    // "HASTA" NO PUEDE SER ANTERIOR A "DESDE"
+
+    campoFechaDesde.addEventListener("change", function() {
+      campoFechaHasta.min = campoFechaDesde.value || fechaHoy;
+
+      if (
+        campoFechaHasta.value &&
+        campoFechaHasta.value < campoFechaDesde.value
+      ) {
+        campoFechaHasta.value = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
