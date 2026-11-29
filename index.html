@@ -316,10 +316,15 @@
       font-size: 15px;
     }
 
-    /* CONTACTO */
+    /* FORMULARIOS */
 
-    .contacto {
+    .contacto,
+    .postulacion {
       padding: 90px 0;
+    }
+
+    .postulacion {
+      background: var(--verde-claro);
     }
 
     .formulario {
@@ -375,6 +380,20 @@
     .campo textarea {
       min-height: 110px;
       resize: vertical;
+    }
+
+    .consentimiento {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 18px 0;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .consentimiento input {
+      margin-top: 5px;
+      accent-color: var(--verde);
     }
 
     .formulario .boton {
@@ -474,6 +493,7 @@
         <li><a href="#destinos">Destinos</a></li>
         <li><a href="#como-funciona">Cómo funciona</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#postulacion" class="boton">Vendedores</a></li>
         <li><a href="#destinos" class="boton">Explorar viajes</a></li>
       </ul>
     </nav>
@@ -640,29 +660,151 @@
     </div>
   </section>
 
-  <!-- CONTACTO -->
+  <!-- FORMULARIO PARA POSTULANTES A VENDEDORES -->
+
+  <section class="postulacion" id="postulacion">
+    <div class="contenedor">
+
+      <form
+        class="formulario"
+        id="formularioPostulacion"
+        action="https://formsubmit.co/viajesrumbo9@gmail.com"
+        method="POST"
+      >
+        <h2>Postulate como vendedor/a</h2>
+        <p>Completá tus datos y nos pondremos en contacto con vos.</p>
+
+        <input type="hidden" name="_subject" value="Nueva postulación - Rumbo Tour">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+
+        <!-- Campo anti spam -->
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="campo">
+          <label for="postulanteNombre">Nombre y apellido</label>
+          <input
+            type="text"
+            id="postulanteNombre"
+            name="Nombre y apellido"
+            placeholder="Ingresá tu nombre completo"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="postulanteEmail">Correo electrónico</label>
+          <input
+            type="email"
+            id="postulanteEmail"
+            name="Correo electrónico"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="postulanteWhatsApp">Número de WhatsApp</label>
+          <input
+            type="tel"
+            id="postulanteWhatsApp"
+            name="WhatsApp"
+            placeholder="Ejemplo: +54 9 2284 123456"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="postulanteCiudad">Ciudad o zona donde vivís</label>
+          <input
+            type="text"
+            id="postulanteCiudad"
+            name="Ciudad o zona"
+            placeholder="Ingresá tu ciudad o zona"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="experienciaVentas">¿Tenés experiencia en ventas?</label>
+          <select id="experienciaVentas" name="Experiencia en ventas" required>
+            <option value="">Seleccioná una opción</option>
+            <option value="Sí, tengo experiencia">Sí, tengo experiencia</option>
+            <option value="No, todavía no tengo experiencia">No, todavía no tengo experiencia</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="detalleExperiencia">Contanos brevemente tu experiencia en ventas</label>
+          <textarea
+            id="detalleExperiencia"
+            name="Detalle de experiencia"
+            placeholder="¿En qué trabajaste o qué productos/servicios vendiste?"
+            required
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="disponibilidad">¿Qué disponibilidad horaria tenés?</label>
+          <textarea
+            id="disponibilidad"
+            name="Disponibilidad horaria"
+            placeholder="Por ejemplo: tiempo completo, por la tarde, fines de semana..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="motivacion">¿Por qué te interesa trabajar como vendedor/a en Rumbo Tour?</label>
+          <textarea
+            id="motivacion"
+            name="Motivo de postulación"
+            placeholder="Contanos brevemente"
+            required
+          ></textarea>
+        </div>
+
+        <label class="consentimiento">
+          <input
+            type="checkbox"
+            name="Acepta contacto por su postulación"
+            value="Sí"
+            required
+          >
+          <span>Acepto que Rumbo Tour se comunique conmigo por esta postulación.</span>
+        </label>
+
+        <button type="submit" class="boton">
+          Enviar postulación
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE CONSULTAS DE VIAJE -->
 
   <section class="contacto" id="contacto">
     <div class="contenedor">
 
       <form
         class="formulario"
-        id="formulario"
+        id="formularioViajes"
         action="https://formsubmit.co/viajesrumbo9@gmail.com"
         method="POST"
       >
-
         <h2>Empezá tu próximo viaje</h2>
         <p>Completá tus datos y recibiremos tu consulta por correo electrónico.</p>
-
-        <!-- CONFIGURACIÓN DEL CORREO -->
 
         <input type="hidden" name="_subject" value="Nueva consulta de viaje - Rumbo Tour">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
 
-        <!-- CAMPO ANTI SPAM -->
-
+        <!-- Campo anti spam -->
         <input type="text" name="_honey" style="display:none">
 
         <div class="campo">
@@ -763,7 +905,6 @@
         <button type="submit" class="boton">
           Enviar consulta
         </button>
-
       </form>
 
     </div>
@@ -777,7 +918,7 @@
     <p>Consultas: viajesrumbo9@gmail.com</p>
   </footer>
 
-  <!-- WHATSAPP -->
+  <!-- ACCESO RÁPIDO A CONTACTO -->
 
   <a
     href="#contacto"
@@ -811,8 +952,7 @@
 
     botonesConsulta.forEach(function(boton) {
       boton.addEventListener("click", function() {
-        const destinoElegido = boton.dataset.destino;
-        selectorDestino.value = destinoElegido;
+        selectorDestino.value = boton.dataset.destino;
       });
     });
 
@@ -835,7 +975,10 @@
     campoFechaDesde.addEventListener("change", function() {
       campoFechaHasta.min = campoFechaDesde.value || fechaHoy;
 
-      if (campoFechaHasta.value && campoFechaHasta.value < campoFechaDesde.value) {
+      if (
+        campoFechaHasta.value &&
+        campoFechaHasta.value < campoFechaDesde.value
+      ) {
         campoFechaHasta.value = "";
       }
     });
