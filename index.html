@@ -845,6 +845,1045 @@
         </div>
 
         <div class="campo">
+          <label for="lugarPartida">Lugar de partida</label>
+          <input
+            type="text"
+            id="lugarPartida"
+            name="Lugar de partida"
+            placeholder="Ingresá desde dónde saldrías"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="destino">Destino de interés</label>
+          <select id="destino" name="Destino de interés" required>
+            <option value="">Seleccioná un destino</option>
+            <option value="Playas argentinas">Playas argentinas</option>
+            <option value="Cataratas del Iguazú">Cataratas del Iguazú</option>
+            <option value="Patagonia">Patagonia</option>
+            <option value="Bariloche">Bariloche</option>
+            <option value="Otro destino argentino">Otro destino argentino</option>
+          </select>
+        </div>
+
+        <div class="campo" id="campoOtroDestino" hidden>
+          <label for="otroDestino">¿Qué otro destino te interesa?</label>
+          <input
+            type="text"
+            id="otroDestino"
+            name="Otro destino especificado"
+            placeholder="Escribí el destino"
+            disabled
+          >
+        </div>
+
+        <div class="campo">
+          <label for="adultos">Cantidad de adultos</label>
+          <input
+            type="number"
+            id="adultos"
+            name="Cantidad de adultos"
+            min="1"
+            step="1"
+            placeholder="Ejemplo: 2"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="menores">Cantidad de menores</label>
+          <input
+            type="number"
+            id="menores"
+            name="Cantidad de menores"
+            min="0"
+            step="1"
+            value="0"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="movilidad">¿Tenés movilidad propia?</label>
+          <select id="movilidad" name="¿Tiene movilidad propia?" required>
+            <option value="">Seleccioná una opción</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="fechaDesde">Fecha de viaje desde</label>
+          <input
+            type="date"
+            id="fechaDesde"
+            name="Fecha de viaje desde"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="fechaHasta">Fecha de viaje hasta</label>
+          <input
+            type="date"
+            id="fechaHasta"
+            name="Fecha de viaje hasta"
+            required
+          >
+        </div>
+
+        <button type="submit" class="boton">
+          Enviar consulta
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer>
+    <p>© 2026 Rumbo Tour. Todos los derechos reservados.</p>
+    <p>Tu próximo viaje empieza acá.</p>
+    <p>Consultas: viajesrumbo9@gmail.com</p>
+  </footer>
+
+  <!-- ACCESO RÁPIDO A CONTACTO -->
+
+  <a
+    href="#contacto"
+    class="whatsapp"
+    aria-label="Realizar consulta"
+    title="Realizar consulta"
+  >
+    💬
+  </a>
+
+  <script>
+    // MENÚ PARA CELULARES
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", function() {
+      menu.classList.toggle("activo");
+    });
+
+    document.querySelectorAll(".menu a").forEach(function(enlace) {
+      enlace.addEventListener("click", function() {
+        menu.classList.remove("activo");
+      });
+    });
+
+    // BOTONES DE CONSULTA DE CADA DESTINO
+
+    const botonesConsulta = document.querySelectorAll("[data-destino]");
+    const selectorDestino = document.getElementById("destino");
+
+    botonesConsulta.forEach(function(boton) {
+      boton.addEventListener("click", function() {
+        selectorDestino.value = boton.dataset.destino;
+        actualizarCampoOtroDestino();
+      });
+    });
+
+    // MOSTRAR EL CAMPO DE TEXTO SI SE ELIGE "OTRO DESTINO"
+
+    const campoOtroDestino = document.getElementById("campoOtroDestino");
+    const inputOtroDestino = document.getElementById("otroDestino");
+
+    function actualizarCampoOtroDestino() {
+      const eligioOtro = selectorDestino.value === "Otro destino argentino";
+
+      campoOtroDestino.hidden = !eligioOtro;
+      inputOtroDestino.disabled = !eligioOtro;
+      inputOtroDestino.required = eligioOtro;
+
+      if (!eligioOtro) {
+        inputOtroDestino.value = "";
+      }
+    }
+
+    selectorDestino.addEventListener("change", actualizarCampoOtroDestino);
+
+    // FECHAS MÍNIMAS: HOY
+
+    const campoFechaDesde = document.getElementById("fechaDesde");
+    const campoFechaHasta = document.getElementById("fechaHasta");
+
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    const fechaHoy = anio + "-" + mes + "-" + dia;
+
+    campoFechaDesde.min = fechaHoy;
+    campoFechaHasta.min = fechaHoy;
+
+    // "HASTA" NO PUEDE SER ANTERIOR A "DESDE"
+
+    campoFechaDesde.addEventListener("change", function() {
+      campoFechaHasta.min = campoFechaDesde.value || fechaHoy;
+
+      if (
+        campoFechaHasta.value &&
+        campoFechaHasta.value < campoFechaDesde.value
+      ) {
+        campoFechaHasta.value = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
+ html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumbo Tour — Tu próximo viaje empieza acá</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde: #123c35;
+      --verde-claro: #e8f0e9;
+      --naranja: #f0a35a;
+      --crema: #faf8f3;
+      --texto: #25332f;
+      --gris: #6b7772;
+      --blanco: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contenedor {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    /* NAVEGACIÓN */
+
+    header {
+      background: var(--crema);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--verde);
+    }
+
+    .logo span {
+      color: var(--naranja);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .menu a {
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: var(--naranja);
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--verde);
+      color: var(--blanco);
+      padding: 13px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .boton:hover {
+      background: #20594e;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 27px;
+      border: none;
+      background: none;
+      color: var(--verde);
+      cursor: pointer;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      min-height: 590px;
+      background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      color: var(--blanco);
+    }
+
+    .hero-contenido {
+      max-width: 700px;
+      padding: 80px 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      max-width: 550px;
+    }
+
+    .hero .boton {
+      background: var(--naranja);
+      color: var(--verde);
+    }
+
+    /* BENEFICIOS */
+
+    .beneficios {
+      padding: 75px 0;
+      background: var(--blanco);
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      text-align: center;
+    }
+
+    .beneficio {
+      padding: 20px;
+    }
+
+    .beneficio .icono {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .beneficio h3 {
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .beneficio p {
+      color: var(--gris);
+      font-size: 15px;
+    }
+
+    /* DESTINOS */
+
+    .destinos {
+      padding: 90px 0;
+    }
+
+    .encabezado-seccion {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .encabezado-seccion h2 {
+      color: var(--verde);
+      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .encabezado-seccion p {
+      color: var(--gris);
+    }
+
+    .destinos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .destino {
+      background: var(--blanco);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+      transition: 0.3s;
+    }
+
+    .destino:hover {
+      transform: translateY(-6px);
+    }
+
+    .destino img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .destino-info {
+      padding: 24px;
+    }
+
+    .destino-info h3 {
+      color: var(--verde);
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .destino-info p {
+      color: var(--gris);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .boton-consulta {
+      display: inline-block;
+      background: var(--verde);
+      color: white;
+      padding: 11px 23px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .boton-consulta:hover {
+      background: #20594e;
+      transform: translateY(-2px);
+    }
+
+    /* CÓMO FUNCIONA */
+
+    .como-funciona {
+      padding: 90px 0;
+      background: var(--verde-claro);
+    }
+
+    .pasos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .paso {
+      background: var(--blanco);
+      padding: 35px 25px;
+      border-radius: 18px;
+    }
+
+    .numero {
+      width: 48px;
+      height: 48px;
+      background: var(--naranja);
+      color: var(--verde);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      margin: 0 auto 18px;
+    }
+
+    .paso h3 {
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .paso p {
+      color: var(--gris);
+      font-size: 15px;
+    }
+
+    /* FORMULARIOS */
+
+    .contacto,
+    .postulacion {
+      padding: 90px 0;
+    }
+
+    .postulacion {
+      background: var(--verde-claro);
+    }
+
+    .formulario {
+      max-width: 700px;
+      margin: auto;
+      background: var(--blanco);
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    }
+
+    .formulario h2 {
+      text-align: center;
+      color: var(--verde);
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .formulario > p {
+      text-align: center;
+      color: var(--gris);
+      margin-bottom: 30px;
+    }
+
+    .campo {
+      margin-bottom: 18px;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce2dd;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      border-color: var(--verde);
+    }
+
+    .campo textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .consentimiento {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 18px 0;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .consentimiento input {
+      margin-top: 5px;
+      accent-color: var(--verde);
+    }
+
+    .formulario .boton {
+      width: 100%;
+      font-size: 16px;
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      background: var(--verde);
+      color: var(--blanco);
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    /* CELULARES */
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .menu {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--crema);
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+      }
+
+      .menu.activo {
+        display: flex;
+      }
+
+      .beneficios-grid,
+      .pasos-grid,
+      .destinos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .formulario {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVEGACIÓN -->
+
+  <header>
+    <nav class="contenedor">
+      <a href="#" class="logo">rumbo <span>tour</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        ☰
+      </button>
+
+      <ul class="menu" id="menu">
+        <li><a href="#destinos">Destinos</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#postulacion" class="boton">Vendedores</a></li>
+        <li><a href="#destinos" class="boton">Explorar viajes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+
+  <section class="hero">
+    <div class="contenedor">
+      <div class="hero-contenido">
+        <h1>El mundo está esperando por vos.</h1>
+        <p>
+          Descubrí los mejores destinos de Argentina y viví experiencias
+          únicas. Tu próxima aventura comienza con Rumbo Tour.
+        </p>
+        <a href="#destinos" class="boton">Descubrir destinos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+
+  <section class="beneficios">
+    <div class="contenedor beneficios-grid">
+
+      <div class="beneficio">
+        <div class="icono">🏖️</div>
+        <h3>Destinos increíbles</h3>
+        <p>Conocé playas, montañas, paisajes y lugares maravillosos de nuestro país.</p>
+      </div>
+
+      <div class="beneficio">
+        <div class="icono">🧳</div>
+        <h3>Viajes personalizados</h3>
+        <p>Buscamos opciones que se adapten a tus preferencias y a tu forma de viajar.</p>
+      </div>
+
+      <div class="beneficio">
+        <div class="icono">🤝</div>
+        <h3>Atención personalizada</h3>
+        <p>Te acompañamos desde la primera consulta hasta la planificación de tu viaje.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DESTINOS -->
+
+  <section class="destinos" id="destinos">
+    <div class="contenedor">
+
+      <div class="encabezado-seccion">
+        <h2>Descubrí Argentina</h2>
+        <p>Explorá algunos de los destinos más hermosos de nuestro país.</p>
+      </div>
+
+      <div class="destinos-grid">
+
+        <article class="destino">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
+            alt="Playa y mar"
+          >
+          <div class="destino-info">
+            <h3>Playas argentinas</h3>
+            <p>
+              Disfrutá del mar, la arena y los paisajes de la costa argentina.
+              Descubrí destinos como Mar del Plata, Pinamar y Villa Gesell.
+            </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Playas argentinas">
+              Consultar viaje
+            </a>
+          </div>
+        </article>
+
+        <article class="destino">
+          <img
+            src="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=900,height=600,dpr=2/tour_img/5cb5936143924.jpeg"
+            alt="Cataratas del Iguazú, Misiones, Argentina"
+            loading="lazy"
+          >
+          <div class="destino-info">
+            <h3>Cataratas del Iguazú</h3>
+            <p>
+              Viví una experiencia inolvidable rodeado de naturaleza y conocé
+              una de las maravillas naturales más impresionantes de Argentina.
+            </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Cataratas del Iguazú">
+              Consultar viaje
+            </a>
+          </div>
+        </article>
+
+        <article class="destino">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+            alt="Paisaje de la Patagonia"
+            loading="lazy"
+          >
+          <div class="destino-info">
+            <h3>Patagonia</h3>
+            <p>
+              Explorá paisajes únicos, montañas, lagos y glaciares en el sur argentino.
+            </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Patagonia">
+              Consultar viaje
+            </a>
+          </div>
+        </article>
+
+        <article class="destino">
+          <img
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
+            alt="Montañas nevadas"
+            loading="lazy"
+          >
+          <div class="destino-info">
+            <h3>Bariloche</h3>
+            <p>
+              Descubrí sus lagos, montañas y bosques. Un destino ideal para disfrutar
+              de la naturaleza durante todo el año.
+            </p>
+            <a href="#contacto" class="boton-consulta" data-destino="Bariloche">
+              Consultar viaje
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+
+  <section class="como-funciona" id="como-funciona">
+    <div class="contenedor">
+
+      <div class="encabezado-seccion">
+        <h2>¿Cómo funciona?</h2>
+        <p>Organizar tu próximo viaje es más fácil de lo que imaginás.</p>
+      </div>
+
+      <div class="pasos-grid">
+
+        <div class="paso">
+          <div class="numero">1</div>
+          <h3>Elegí tu destino</h3>
+          <p>Explorá nuestras propuestas y encontrá el lugar que querés conocer.</p>
+        </div>
+
+        <div class="paso">
+          <div class="numero">2</div>
+          <h3>Contactanos</h3>
+          <p>Contanos qué viaje tenés en mente y cuántas personas van a viajar.</p>
+        </div>
+
+        <div class="paso">
+          <div class="numero">3</div>
+          <h3>Prepará las valijas</h3>
+          <p>Te ayudamos a organizar tu próxima aventura para que disfrutes cada momento.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO PARA POSTULANTES A VENDEDORES -->
+
+  <section class="postulacion" id="postulacion">
+    <div class="contenedor">
+
+      <form
+        class="formulario"
+        id="formularioPostulacion"
+        action="https://formsubmit.co/viajesrumbo9@gmail.com"
+        method="POST"
+      >
+        <h2>Postulate como vendedor/a</h2>
+        <p>Completá tus datos y nos pondremos en contacto con vos.</p>
+
+        <input type="hidden" name="_subject" value="Nueva postulación - Rumbo Tour">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+
+        <!-- Campo anti spam -->
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="campo">
+          <label for="postulanteNombre">Nombre y apellido</label>
+          <input
+            type="text"
+            id="postulanteNombre"
+            name="Nombre y apellido"
+            placeholder="Ingresá tu nombre completo"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="postulanteEmail">Correo electrónico</label>
+          <input
+            type="email"
+            id="postulanteEmail"
+            name="Correo electrónico"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="postulanteWhatsApp">Número de WhatsApp</label>
+          <input
+            type="tel"
+            id="postulanteWhatsApp"
+            name="WhatsApp"
+            placeholder="Ejemplo: +54 9 2284 123456"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="postulanteCiudad">Ciudad o zona donde vivís</label>
+          <input
+            type="text"
+            id="postulanteCiudad"
+            name="Ciudad o zona"
+            placeholder="Ingresá tu ciudad o zona"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="experienciaVentas">¿Tenés experiencia en ventas?</label>
+          <select id="experienciaVentas" name="Experiencia en ventas" required>
+            <option value="">Seleccioná una opción</option>
+            <option value="Sí, tengo experiencia">Sí, tengo experiencia</option>
+            <option value="No, todavía no tengo experiencia">No, todavía no tengo experiencia</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="detalleExperiencia">Contanos brevemente tu experiencia en ventas</label>
+          <textarea
+            id="detalleExperiencia"
+            name="Detalle de experiencia"
+            placeholder="¿En qué trabajaste o qué productos/servicios vendiste?"
+            required
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="disponibilidad">¿Qué disponibilidad horaria tenés?</label>
+          <textarea
+            id="disponibilidad"
+            name="Disponibilidad horaria"
+            placeholder="Por ejemplo: tiempo completo, por la tarde, fines de semana..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="motivacion">¿Por qué te interesa trabajar como vendedor/a en Rumbo Tour?</label>
+          <textarea
+            id="motivacion"
+            name="Motivo de postulación"
+            placeholder="Contanos brevemente"
+            required
+          ></textarea>
+        </div>
+
+        <label class="consentimiento">
+          <input
+            type="checkbox"
+            name="Acepta contacto por su postulación"
+            value="Sí"
+            required
+          >
+          <span>Acepto que Rumbo Tour se comunique conmigo por esta postulación.</span>
+        </label>
+
+        <button type="submit" class="boton">
+          Enviar postulación
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE CONSULTAS DE VIAJE -->
+
+  <section class="contacto" id="contacto">
+    <div class="contenedor">
+
+      <form
+        class="formulario"
+        id="formularioViajes"
+        action="https://formsubmit.co/viajesrumbo9@gmail.com"
+        method="POST"
+      >
+        <h2>Empezá tu próximo viaje</h2>
+        <p>Completá tus datos y recibiremos tu consulta por correo electrónico.</p>
+
+        <input type="hidden" name="_subject" value="Nueva consulta de viaje - Rumbo Tour">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+
+        <!-- Campo anti spam -->
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input
+            type="text"
+            id="nombre"
+            name="Nombre completo"
+            placeholder="Ingresá tu nombre"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="Correo electrónico"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="whatsapp">Número de WhatsApp</label>
+          <input
+            type="tel"
+            id="whatsapp"
+            name="WhatsApp"
+            placeholder="Ejemplo: +54 9 2284 123456"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          >
+        </div>
+
+        <div class="campo">
           <label for="destino">Destino de interés</label>
           <select id="destino" name="Destino" required>
             <option value="">Seleccioná un destino</option>
