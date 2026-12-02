@@ -353,7 +353,7 @@
       font-size: 15px;
     }
 
-    /* FORMULARIOS */
+    /* FORMULARIOS JOTFORM */
 
     .contacto,
     .postulacion {
@@ -365,7 +365,7 @@
     }
 
     .formulario {
-      max-width: 700px;
+      max-width: 800px;
       margin: auto;
       background: var(--blanco);
       padding: 35px;
@@ -383,59 +383,16 @@
     .formulario > p {
       text-align: center;
       color: var(--gris);
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
 
-    .campo {
-      margin-bottom: 18px;
-    }
-
-    .campo label {
+    .jotform {
       display: block;
-      font-weight: 600;
-      margin-bottom: 7px;
-    }
-
-    .campo input,
-    .campo select,
-    .campo textarea {
       width: 100%;
-      padding: 13px;
-      border: 1px solid #dce2dd;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .campo input:focus,
-    .campo select:focus,
-    .campo textarea:focus {
-      border-color: var(--verde);
-    }
-
-    .campo textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .consentimiento {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 18px 0;
-      color: var(--gris);
-      font-size: 14px;
-    }
-
-    .consentimiento input {
-      margin-top: 5px;
-      accent-color: var(--verde);
-    }
-
-    .formulario .boton {
-      width: 100%;
-      font-size: 16px;
+      min-height: 900px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--blanco);
     }
 
     /* PIE DE PÁGINA */
@@ -508,7 +465,11 @@
       }
 
       .formulario {
-        padding: 25px 20px;
+        padding: 25px 18px;
+      }
+
+      .jotform {
+        min-height: 1100px;
       }
     }
   </style>
@@ -525,7 +486,7 @@
         <span class="logo-descripcion">Asesoramiento y reservas de viajes</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
         ☰
       </button>
 
@@ -573,7 +534,6 @@
 
   <section class="beneficios">
     <div class="contenedor beneficios-grid">
-
       <div class="beneficio">
         <div class="icono">🏖️</div>
         <h3>Destinos increíbles</h3>
@@ -591,7 +551,6 @@
         <h3>Atención personalizada</h3>
         <p>Te acompañamos desde la primera consulta hasta la planificación de tu viaje.</p>
       </div>
-
     </div>
   </section>
 
@@ -599,14 +558,12 @@
 
   <section class="destinos" id="destinos">
     <div class="contenedor">
-
       <div class="encabezado-seccion">
         <h2>Descubrí Argentina</h2>
         <p>Explorá algunos de los destinos más hermosos de nuestro país.</p>
       </div>
 
       <div class="destinos-grid">
-
         <article class="destino">
           <img
             src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
@@ -644,7 +601,7 @@
 
         <article class="destino">
           <img
-            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+            src="https://images.unsplash.com/photo-1500530851077-3e5d8f5d9d6a?auto=format&fit=crop&w=1000&q=85"
             alt="Paisaje de la Patagonia"
             loading="lazy"
           >
@@ -676,7 +633,6 @@
             </a>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -685,14 +641,12 @@
 
   <section class="como-funciona" id="como-funciona">
     <div class="contenedor">
-
       <div class="encabezado-seccion">
         <h2>¿Cómo funciona?</h2>
         <p>Organizar tu próximo viaje es más fácil de lo que imaginás.</p>
       </div>
 
       <div class="pasos-grid">
-
         <div class="paso">
           <div class="numero">1</div>
           <h3>Elegí tu destino</h3>
@@ -710,386 +664,85 @@
           <h3>Prepará las valijas</h3>
           <p>Te ayudamos a organizar tu próxima aventura para que disfrutes cada momento.</p>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- FORMULARIO PARA POSTULANTES A VENDEDORES -->
+  <!-- FORMULARIO JOTFORM PARA VENDEDORES -->
 
   <section class="postulacion" id="postulacion">
     <div class="contenedor">
-
-      <form
-        class="formulario"
-        id="formularioPostulacion"
-        action="https://formsubmit.co/viajesrumbo9@gmail.com"
-        method="POST"
-      >
+      <div class="formulario">
         <h2>Postulate como vendedor/a</h2>
         <p>Completá tus datos y nos pondremos en contacto con vos.</p>
 
-        <input type="hidden" name="_subject" value="Nueva postulación - Rumbo Tour">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="true">
-
-        <!-- Campo anti spam -->
-        <input type="text" name="_honey" style="display:none">
-
-        <div class="campo">
-          <label for="postulanteNombre">Nombre y apellido</label>
-          <input
-            type="text"
-            id="postulanteNombre"
-            name="Nombre y apellido"
-            placeholder="Ingresá tu nombre completo"
-            autocomplete="name"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="postulanteEmail">Correo electrónico</label>
-          <input
-            type="email"
-            id="postulanteEmail"
-            name="Correo electrónico"
-            placeholder="ejemplo@correo.com"
-            autocomplete="email"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="postulanteWhatsApp">Número de WhatsApp</label>
-          <input
-            type="tel"
-            id="postulanteWhatsApp"
-            name="WhatsApp"
-            placeholder="Ejemplo: +54 9 2284 123456"
-            autocomplete="tel"
-            inputmode="tel"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="postulanteCiudad">Ciudad o zona donde vivís</label>
-          <input
-            type="text"
-            id="postulanteCiudad"
-            name="Ciudad o zona"
-            placeholder="Ingresá tu ciudad o zona"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="experienciaVentas">¿Tenés experiencia en ventas?</label>
-          <select id="experienciaVentas" name="Experiencia en ventas" required>
-            <option value="">Seleccioná una opción</option>
-            <option value="Sí, tengo experiencia">Sí, tengo experiencia</option>
-            <option value="No, todavía no tengo experiencia">No, todavía no tengo experiencia</option>
-          </select>
-        </div>
-
-        <div class="campo">
-          <label for="detalleExperiencia">Contanos brevemente tu experiencia en ventas</label>
-          <textarea
-            id="detalleExperiencia"
-            name="Detalle de experiencia"
-            placeholder="¿En qué trabajaste o qué productos/servicios vendiste?"
-            required
-          ></textarea>
-        </div>
-
-        <div class="campo">
-          <label for="disponibilidad">¿Qué disponibilidad horaria tenés?</label>
-          <textarea
-            id="disponibilidad"
-            name="Disponibilidad horaria"
-            placeholder="Por ejemplo: tiempo completo, por la tarde, fines de semana..."
-            required
-          ></textarea>
-        </div>
-
-        <div class="campo">
-          <label for="motivacion">¿Por qué te interesa trabajar como vendedor/a en Rumbo Tour?</label>
-          <textarea
-            id="motivacion"
-            name="Motivo de postulación"
-            placeholder="Contanos brevemente"
-            required
-          ></textarea>
-        </div>
-
-        <label class="consentimiento">
-          <input
-            type="checkbox"
-            name="Acepta contacto por su postulación"
-            value="Sí"
-            required
-          >
-          <span>Acepto que Rumbo Tour se comunique conmigo por esta postulación.</span>
-        </label>
-
-        <button type="submit" class="boton">
-          Enviar postulación
-        </button>
-      </form>
-
+        <iframe
+          class="jotform"
+          src="https://form.jotform.com/263355524589064"
+          title="Formulario de postulación para vendedores de Rumbo Tour"
+          loading="lazy"
+          allow="geolocation; microphone; camera"
+        ></iframe>
+      </div>
     </div>
   </section>
 
-  <!-- FORMULARIO DE CONSULTAS DE VIAJE -->
+  <!-- FORMULARIO JOTFORM PARA CONTACTO Y CONSULTAS DE VIAJES -->
 
   <section class="contacto" id="contacto">
     <div class="contenedor">
-
-      <form
-        class="formulario"
-        id="formularioViajes"
-        action="https://formsubmit.co/viajesrumbo9@gmail.com"
-        method="POST"
-      >
-        <h2>Empezá tu próximo viaje</h2>
+      <div class="formulario">
+        <h2>Consultas y cotizaciones</h2>
         <p>
-          Completá tus datos y te responderemos con una propuesta de viaje.
-          La disponibilidad no está garantizada y se confirmará al momento de cotizar o reservar.
+          Contanos qué viaje tenés en mente y te ayudaremos a encontrar una opción
+          para vos.
         </p>
 
-        <input type="hidden" name="_subject" value="Nueva consulta de viaje - Rumbo Tour">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="true">
-
-        <!-- Campo anti spam -->
-        <input type="text" name="_honey" style="display:none">
-
-        <div class="campo">
-          <label for="nombre">Nombre completo</label>
-          <input
-            type="text"
-            id="nombre"
-            name="Nombre completo"
-            placeholder="Ingresá tu nombre"
-            autocomplete="name"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="email">Correo electrónico</label>
-          <input
-            type="email"
-            id="email"
-            name="Correo electrónico"
-            placeholder="ejemplo@correo.com"
-            autocomplete="email"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="whatsapp">Número de WhatsApp</label>
-          <input
-            type="tel"
-            id="whatsapp"
-            name="WhatsApp"
-            placeholder="Ejemplo: +54 9 2284 123456"
-            autocomplete="tel"
-            inputmode="tel"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="lugarPartida">Lugar de partida</label>
-          <input
-            type="text"
-            id="lugarPartida"
-            name="Lugar de partida"
-            placeholder="Ingresá desde dónde saldrías"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="destino">Destino de interés</label>
-          <select id="destino" name="Destino de interés" required>
-            <option value="">Seleccioná un destino</option>
-            <option value="Playas argentinas">Playas argentinas</option>
-            <option value="Cataratas del Iguazú">Cataratas del Iguazú</option>
-            <option value="Patagonia">Patagonia</option>
-            <option value="Bariloche">Bariloche</option>
-            <option value="Otro destino argentino">Otro destino argentino</option>
-          </select>
-        </div>
-
-        <div class="campo" id="campoOtroDestino" hidden>
-          <label for="otroDestino">¿Qué otro destino te interesa?</label>
-          <input
-            type="text"
-            id="otroDestino"
-            name="Otro destino especificado"
-            placeholder="Escribí el destino"
-            disabled
-          >
-        </div>
-
-        <div class="campo">
-          <label for="adultos">Cantidad de adultos</label>
-          <input
-            type="number"
-            id="adultos"
-            name="Cantidad de adultos"
-            min="1"
-            step="1"
-            placeholder="Ejemplo: 2"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="menores">Cantidad de menores</label>
-          <input
-            type="number"
-            id="menores"
-            name="Cantidad de menores"
-            min="0"
-            step="1"
-            value="0"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="movilidad">¿Tenés movilidad propia?</label>
-          <select id="movilidad" name="¿Tiene movilidad propia?" required>
-            <option value="">Seleccioná una opción</option>
-            <option value="Sí">Sí</option>
-            <option value="No">No</option>
-          </select>
-        </div>
-
-        <div class="campo">
-          <label for="fechaDesde">Fecha de viaje desde</label>
-          <input
-            type="date"
-            id="fechaDesde"
-            name="Fecha de viaje desde"
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="fechaHasta">Fecha de viaje hasta</label>
-          <input
-            type="date"
-            id="fechaHasta"
-            name="Fecha de viaje hasta"
-            required
-          >
-        </div>
-
-        <button type="submit" class="boton">
-          Enviar consulta
-        </button>
-      </form>
-
+        <iframe
+          class="jotform"
+          src="https://form.jotform.com/viajesrumbo9/formulario-de-consulta-o-cotizacin"
+          title="Formulario de consulta o cotización de viajes de Rumbo Tour"
+          loading="lazy"
+          allow="geolocation; microphone; camera"
+        ></iframe>
+      </div>
     </div>
   </section>
 
   <!-- PIE DE PÁGINA -->
 
   <footer>
-    <p>© 2026 Rumbo Tour. Todos los derechos reservados.</p>
-    <p>Tu próximo viaje empieza acá.</p>
-    <p>Consultas: viajesrumbo9@gmail.com</p>
+    <p>© Rumbo Tour — Asesoramiento y reservas de viajes.</p>
   </footer>
 
-  <!-- ACCESO RÁPIDO A CONTACTO -->
+  <!-- BOTÓN DE WHATSAPP -->
 
   <a
-    href="#contacto"
     class="whatsapp"
-    aria-label="Realizar consulta"
-    title="Realizar consulta"
+    href="https://wa.me/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
   >
-    💬
+    ☎
   </a>
 
   <script>
-    // MENÚ PARA CELULARES
+    const menuToggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
 
-    const menuToggle = document.getElementById("menuToggle");
-    const menu = document.getElementById("menu");
-
-    menuToggle.addEventListener("click", function() {
-      menu.classList.toggle("activo");
+    menuToggle.addEventListener('click', function () {
+      const menuAbierto = menu.classList.toggle('activo');
+      menuToggle.setAttribute('aria-expanded', menuAbierto ? 'true' : 'false');
+      menuToggle.textContent = menuAbierto ? '×' : '☰';
     });
 
-    document.querySelectorAll(".menu a").forEach(function(enlace) {
-      enlace.addEventListener("click", function() {
-        menu.classList.remove("activo");
+    document.querySelectorAll('#menu a').forEach(function (enlace) {
+      enlace.addEventListener('click', function () {
+        menu.classList.remove('activo');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
       });
-    });
-
-    // BOTONES DE CONSULTA DE CADA DESTINO
-
-    const botonesConsulta = document.querySelectorAll("[data-destino]");
-    const selectorDestino = document.getElementById("destino");
-
-    botonesConsulta.forEach(function(boton) {
-      boton.addEventListener("click", function() {
-        selectorDestino.value = boton.dataset.destino;
-        actualizarCampoOtroDestino();
-      });
-    });
-
-    // MOSTRAR EL CAMPO DE TEXTO SI SE ELIGE "OTRO DESTINO"
-
-    const campoOtroDestino = document.getElementById("campoOtroDestino");
-    const inputOtroDestino = document.getElementById("otroDestino");
-
-    function actualizarCampoOtroDestino() {
-      const eligioOtro = selectorDestino.value === "Otro destino argentino";
-
-      campoOtroDestino.hidden = !eligioOtro;
-      inputOtroDestino.disabled = !eligioOtro;
-      inputOtroDestino.required = eligioOtro;
-
-      if (!eligioOtro) {
-        inputOtroDestino.value = "";
-      }
-    }
-
-    selectorDestino.addEventListener("change", actualizarCampoOtroDestino);
-
-    // FECHAS MÍNIMAS: HOY
-
-    const campoFechaDesde = document.getElementById("fechaDesde");
-    const campoFechaHasta = document.getElementById("fechaHasta");
-
-    const hoy = new Date();
-    const anio = hoy.getFullYear();
-    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
-    const dia = String(hoy.getDate()).padStart(2, "0");
-    const fechaHoy = anio + "-" + mes + "-" + dia;
-
-    campoFechaDesde.min = fechaHoy;
-    campoFechaHasta.min = fechaHoy;
-
-    // "HASTA" NO PUEDE SER ANTERIOR A "DESDE"
-
-    campoFechaDesde.addEventListener("change", function() {
-      campoFechaHasta.min = campoFechaDesde.value || fechaHoy;
-
-      if (
-        campoFechaHasta.value &&
-        campoFechaHasta.value < campoFechaDesde.value
-      ) {
-        campoFechaHasta.value = "";
-      }
     });
   </script>
 
