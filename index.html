@@ -583,23 +583,6 @@
 
         <article class="destino">
           <img
-            src="https://images.unsplash.com/photo-1500530851077-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
-            alt="Paisaje de la Patagonia argentina"
-            loading="lazy"
-          >
-          <div class="destino-info">
-            <h3>Patagonia</h3>
-            <p>
-              Explorá paisajes únicos, montañas, lagos y glaciares en el sur argentino.
-            </p>
-            <a href="#contacto" class="boton-consulta" data-destino="Patagonia">
-              Consultar viaje
-            </a>
-          </div>
-        </article>
-
-        <article class="destino">
-          <img
             src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
             alt="Montañas nevadas"
             loading="lazy"
@@ -702,17 +685,20 @@
     const menuToggle = document.getElementById('menuToggle');
     const menu = document.getElementById('menu');
 
-    menuToggle.addEventListener('click', function () {
-      const menuAbierto = menu.classList.toggle('activo');
-      menuToggle.setAttribute('aria-expanded', menuAbierto ? 'true' : 'false');
-      menuToggle.textContent = menuAbierto ? '×' : '☰';
+    menuToggle.addEventListener('click', () => {
+      const menuActivo = menu.classList.toggle('activo');
+      menuToggle.setAttribute('aria-expanded', menuActivo);
+      menuToggle.setAttribute(
+        'aria-label',
+        menuActivo ? 'Cerrar menú' : 'Abrir menú'
+      );
     });
 
-    document.querySelectorAll('#menu a').forEach(function (enlace) {
-      enlace.addEventListener('click', function () {
+    menu.querySelectorAll('a').forEach((enlace) => {
+      enlace.addEventListener('click', () => {
         menu.classList.remove('activo');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-label', 'Abrir menú');
       });
     });
   </script>
