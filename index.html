@@ -97,7 +97,7 @@
     .menu {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 22px;
       list-style: none;
     }
 
@@ -364,6 +364,11 @@
       background: var(--verde-claro);
     }
 
+    .ingreso-vendedores {
+      padding: 90px 0;
+      background: var(--blanco);
+    }
+
     .formulario {
       max-width: 800px;
       margin: auto;
@@ -371,6 +376,10 @@
       padding: 35px;
       border-radius: 18px;
       box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    }
+
+    .ingreso-vendedores .formulario {
+      max-width: 700px;
     }
 
     .formulario h2 {
@@ -393,6 +402,10 @@
       border: 0;
       border-radius: 10px;
       background: var(--blanco);
+    }
+
+    .jotform-ingreso {
+      min-height: 700px;
     }
 
     /* PIE DE PÁGINA */
@@ -452,6 +465,10 @@
       .jotform {
         min-height: 1100px;
       }
+
+      .jotform-ingreso {
+        min-height: 850px;
+      }
     }
   </style>
 </head>
@@ -476,7 +493,8 @@
         <li><a href="#quienes-somos">Quiénes somos</a></li>
         <li><a href="#como-funciona">Cómo funciona</a></li>
         <li><a href="#contacto">Contacto</a></li>
-        <li><a href="#postulacion" class="boton">Vendedores</a></li>
+        <li><a href="#postulacion" class="boton">Postularse</a></li>
+        <li><a href="#ingreso-vendedores" class="boton">Ingreso vendedores</a></li>
         <li><a href="#destinos" class="boton">Explorar viajes</a></li>
       </ul>
     </nav>
@@ -545,7 +563,6 @@
       </div>
 
       <div class="destinos-grid">
-
         <article class="destino">
           <img
             src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
@@ -557,9 +574,7 @@
               Disfrutá del mar, la arena y los paisajes de la costa argentina.
               Descubrí destinos como Mar del Plata, Pinamar y Villa Gesell.
             </p>
-            <a href="#contacto" class="boton-consulta" data-destino="Playas argentinas">
-              Consultar viaje
-            </a>
+            <a href="#contacto" class="boton-consulta">Consultar viaje</a>
           </div>
         </article>
 
@@ -575,9 +590,7 @@
               Viví una experiencia inolvidable rodeado de naturaleza y conocé
               una de las maravillas naturales más impresionantes de Argentina.
             </p>
-            <a href="#contacto" class="boton-consulta" data-destino="Cataratas del Iguazú">
-              Consultar viaje
-            </a>
+            <a href="#contacto" class="boton-consulta">Consultar viaje</a>
           </div>
         </article>
 
@@ -593,12 +606,9 @@
               Descubrí sus lagos, montañas y bosques. Un destino ideal para disfrutar
               de la naturaleza durante todo el año.
             </p>
-            <a href="#contacto" class="boton-consulta" data-destino="Bariloche">
-              Consultar viaje
-            </a>
+            <a href="#contacto" class="boton-consulta">Consultar viaje</a>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -634,7 +644,26 @@
     </div>
   </section>
 
-  <!-- FORMULARIO JOTFORM PARA VENDEDORES -->
+  <!-- INGRESO PARA VENDEDORES -->
+
+  <section class="ingreso-vendedores" id="ingreso-vendedores">
+    <div class="contenedor">
+      <div class="formulario">
+        <h2>Ingreso para vendedores</h2>
+        <p>Ingresá con los datos de tu cuenta de Rumbo Tour.</p>
+
+        <iframe
+          class="jotform jotform-ingreso"
+          src="https://form.jotform.com/263364216666058"
+          title="Formulario de ingreso para vendedores de Rumbo Tour"
+          loading="lazy"
+          allow="geolocation; microphone; camera"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO JOTFORM PARA POSTULACIONES -->
 
   <section class="postulacion" id="postulacion">
     <div class="contenedor">
